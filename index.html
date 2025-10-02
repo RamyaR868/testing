@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sport Coach — Training, Nutrition & Coaching</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#1e90ff;
+      --accent-2:#ff7a59;
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:rgba(255,255,255,0.75);
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial; margin:0; background:linear-gradient(180deg,#071025 0%, #071f2d 100%); color:#e6eef8; -webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:white}
+    .nav{display:flex;gap:14px;align-items:center}
+    a.btn{background:var(--accent);padding:10px 14px;border-radius:10px;color:white;text-decoration:none;font-weight:600}
+    a.link{color:var(--muted);text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:18px}
+    .card{background:rgba(255,255,255,0.03);padding:20px;border-radius:14px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    h1{margin:0;font-size:clamp(22px,4.2vw,38px);line-height:1.02}
+    p.lead{color:var(--muted);margin-top:10px}
+    .cta-row{margin-top:18px;display:flex;gap:12px}
+
+    /* Features */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .feature{padding:14px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))}
+
+    /* Coach sidebar */
+    .coach{display:flex;flex-direction:column;gap:12px}
+    .avatar{width:100%;height:260px;border-radius:10px;background-image:linear-gradient(120deg,rgba(30,144,255,0.12),rgba(255,122,89,0.07));display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--muted)}
+    .meta{display:flex;justify-content:space-between;align-items:center}
+
+    /* Schedule */
+    .schedule{margin-top:18px}
+    .slot{display:flex;justify-content:space-between;padding:10px;border-radius:8px;margin-bottom:10px;background:rgba(255,255,255,0.02)}
+
+    /* Testimonials & Footer */
+    .testimonials{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+    footer{margin-top:32px;padding:18px 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    /* small helpers */
+    .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:600}
+    .muted{color:var(--muted);font-size:13px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit}
+    label{font-weight:600;font-size:13px}
+    .flex{display:flex;gap:8px;align-items:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SC</div>
+        <div>
+          <div style="font-weight:800">Sport Coach</div>
+          <div class="muted" style="font-size:12px">Performance | Strength | Nutrition</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="link">Programs</a>
+        <a class="link">Schedule</a>
+        <a class="link">About</a>
+        <a class="btn" id="bookBtn">Book a Session</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card">
+          <h1>Train smarter. Play harder. Reach your peak with personalised coaching.</h1>
+          <p class="lead">Individualised training plans, sports-specific drills and nutrition guidance — for athletes and weekend warriors alike.</p>
+
+          <div class="cta-row">
+            <a class="btn" href="#programs">View Programs</a>
+            <a class="pill">Free 15-min consultation</a>
+          </div>
+
+          <div class="grid" style="margin-top:20px" id="programs">
+            <div class="feature">
+              <strong>Strength & Conditioning</strong>
+              <div class="muted" style="margin-top:8px">Progressive strength plans, mobility and power development.</div>
+            </div>
+            <div class="feature">
+              <strong>Sports Skill Training</strong>
+              <div class="muted" style="margin-top:8px">Position-specific drills, tactical awareness and reaction training.</div>
+            </div>
+            <div class="feature">
+              <strong>Nutrition Coaching</strong>
+              <div class="muted" style="margin-top:8px">Meal frameworks, recovery tactics, and supplementation guidance.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+            <div class="muted">Suitable for: youths, amateur athletes, semi-pros</div>
+            <div style="flex:1"></div>
+            <div class="muted">Pricing from ₹1,499 / month</div>
+          </div>
+        </div>
+
+        <aside class="coach card">
+          <div class="avatar">Coach: Alex Morgan<br><span class="muted">MSc Sports Science</span></div>
+
+          <div class="meta">
+            <div>
+              <div style="font-weight:800">Alex Morgan</div>
+              <div class="muted" style="font-size:13px">Head Coach — Strength & Performance</div>
+            </div>
+            <div class="pill">12 yrs exp</div>
+          </div>
+
+          <div class="schedule">
+            <div style="font-weight:700">Upcoming slots</div>
+            <div class="slot"><div>Mon — 6:00 PM</div><div class="muted">Available</div></div>
+            <div class="slot"><div>Wed — 7:00 AM</div><div class="muted">1 left</div></div>
+            <div class="slot"><div>Sat — 10:00 AM</div><div class="muted">Booked</div></div>
+            <a class="btn" style="display:block;text-align:center;margin-top:6px" id="quickBook">Quick Book</a>
+          </div>
+
+          <div style="font-size:13px" class="muted">Certifications: CSCS, USAW, FMS</div>
+        </aside>
+      </section>
+
+      <section class="card" style="margin-top:20px">
+        <h2 style="margin:0">What to expect</h2>
+        <p class="muted" style="margin-top:10px">Personalised testing, weekly sessions, progress tracking, and regular adjustments. You get a coach, a plan, and measurable results.</p>
+
+        <div class="testimonials">
+          <div class="feature">
+            <strong>"Best training I've had"</strong>
+            <div class="muted" style="margin-top:8px">"Dropped 4s on my 40m sprint in 8 weeks." — Rohan, sprinter</div>
+          </div>
+          <div class="feature">
+            <strong>"Sustainable nutrition"</strong>
+            <div class="muted" style="margin-top:8px">"No fad diets — just clear, practical changes." — Priya, club player</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:18px">
+        <h3 style="margin:0">Contact & Location</h3>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <label>Name</label>
+            <input placeholder="Your full name" id="nameInput">
+            <label style="margin-top:8px">Email</label>
+            <input placeholder="you@example.com" id="emailInput">
+            <label style="margin-top:8px">Message</label>
+            <textarea rows="3" placeholder="How can we help?" id="msgInput"></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <a class="btn" id="sendMsg">Send</a>
+              <a class="pill">Call: +91 98765 43210</a>
+            </div>
+          </div>
+          <div style="flex-basis:320px;min-width:240px" class="muted">
+            <strong>Gym Address</strong>
+            <div style="margin-top:6px">Elite Performance Centre, 42 Sports Lane, Chennai</div>
+            <div style="margin-top:10px">Hours: Mon—Sat 5:30 AM — 9:00 PM</div>
+
+            <div style="margin-top:14px">
+              <strong>Group classes</strong>
+              <div class="muted" style="margin-top:6px">HIIT, Plyometrics, Agility & Youth Development programs — book from the schedule.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© Sport Coach — Performance Training</div>
+        <div class="muted">Built with ❤️ — Customize this template for your coach brand.</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Booking modal (simple) -->
+  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6)">
+    <div style="width:420px;max-width:94%;background:var(--card);padding:18px;border-radius:12px">
+      <h3 style="margin:0">Book a Session</h3>
+      <p class="muted">Choose a date & time — we will confirm by email.</p>
+      <div style="margin-top:8px">
+        <label>Date</label>
+        <input type="date" id="bookDate">
+        <label style="margin-top:8px">Time</label>
+        <select id="bookTime">
+          <option>06:00 AM</option>
+          <option>07:00 AM</option>
+          <option>10:00 AM</option>
+          <option>06:00 PM</option>
+        </select>
+        <label style="margin-top:8px">Email</label>
+        <input id="bookEmail" placeholder="you@example.com">
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+        <a class="pill" id="closeModal">Cancel</a>
+        <a class="btn" id="confirmBook">Confirm</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Small interactions: modal, quick alerts (no backend)
+    const modal=document.getElementById('modal');
+    document.getElementById('bookBtn').onclick=()=>modal.style.display='flex';
+    document.getElementById('quickBook').onclick=()=>modal.style.display='flex';
+    document.getElementById('closeModal').onclick=()=>modal.style.display='none';
+    document.getElementById('confirmBook').onclick=()=>{
+      const date=document.getElementById('bookDate').value;
+      const time=document.getElementById('bookTime').value;
+      const email=document.getElementById('bookEmail').value;
+      if(!date||!time||!email){alert('Please fill date, time and email.');return}
+      alert('Thanks! A booking request for '+date+' '+time+' was sent to '+email+'. (Demo)');
+      modal.style.display='none';
+    }
+    document.getElementById('sendMsg').onclick=()=>{
+      const name=document.getElementById('nameInput').value || 'Guest';
+      const email=document.getElementById('emailInput').value || '';
+      const msg=document.getElementById('msgInput').value || '';
+      if(!email){alert('Please provide an email.');return}
+      alert('Thanks '+name+"! We'll respond to "+email+" soon. (Demo)");
+      document.getElementById('nameInput').value='';
+      document.getElementById('emailInput').value='';
+      document.getElementById('msgInput').value='';
+    }
+  </script>
+</body>
+</html>
